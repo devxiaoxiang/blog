@@ -1,0 +1,32 @@
+//- 侧栏时钟 + 天气卡片（参考 astro-butterfly 的三段式布局）
+//- 所有「读数」用 LED 字体，文字用正文字体，靠 flex 对齐
+if theme.clock_weather && theme.clock_weather.enable
+  - var cw = theme.clock_weather
+  - var w = cw.weather || {}
+  .card-widget.card-clock(id='card-clock' aria-label='时钟与天气' data-clock)
+    //- 第一行：日期 + 天气
+    .clock-row
+      span.clock-date.led#clock-date ---------- ---
+      if w.enable
+        span.clock-weather#clock-weather
+          i.clock-icon.wx-icon.fa-solid.fa-cloud#wx-icon(aria-hidden='true')
+          span#wx-text 天气加载中
+          span.clock-temp.led#wx-temp(hidden)
+            span#wx-temp-value
+            | °C
+    //- 第二行：大号时间
+    time.clock-time.led#clock-time(aria-live='off')
+      span#clock-hm --:--
+      span.clock-sec#clock-sec :--
+    //- 第三行：风 / 湿度 / 城市 / AM-PM
+    .clock-row.clock-meta
+      span.clock-chip#wx-wind(hidden)
+        i.clock-icon.fa-solid.fa-wind(aria-hidden='true')
+        span
+      span.clock-chip#wx-humidity(hidden)
+        i.clock-icon.fa-solid.fa-droplet(aria-hidden='true')
+        span.led
+      span.clock-chip.clock-city#wx-city
+        i.clock-icon.fa-solid.fa-location-dot(aria-hidden='true')
+        span 定位中
+      span.clock-ampm.led#clock-ampm --
